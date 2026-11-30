@@ -9,3 +9,103 @@
 ✦ button__text — для обозначения текстового элемента внутри кнопки
 
 */
+
+/* ---------- Состояние по умолчанию ---------- */
+
+.like-icon {
+  transform-origin: center;
+}
+
+.like-icon .heart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.like-icon .contour {
+  transition: fill 0.1s linear;
+}
+
+.like-icon .core {
+  fill: transparent;
+  transition: fill 0.3s linear 0.03s;
+}
+
+.like-icon .main-body {
+  fill: transparent;
+  transition: fill 0.3s linear;
+}
+
+.like-icon .sparks {
+  opacity: 0;
+}
+
+/* ---------- Наведение ---------- */
+
+.like-icon:hover .core {
+  fill: var(--accent-color, #000);
+  transition-delay: 0s;
+}
+
+.like-icon:hover .main-body {
+  fill: var(--accent-color, #000);
+  transition-delay: 0.05s;
+}
+
+/* ---------- Нажатие и удержание ---------- */
+
+.like-icon:active .core {
+  fill: var(--animation-fill-color, #f00);
+  transition-delay: 0s;
+}
+
+.like-icon:active .main-body {
+  fill: var(--animation-fill-color, #f00);
+  transition-delay: 0.05s;
+}
+
+/* ---------- Лайк поставлен (класс is-liked ставит скрипт) ---------- */
+
+.like-icon.is-liked .core {
+  fill: var(--animation-fill-color, #f00);
+  transition-delay: 0s;
+}
+
+.like-icon.is-liked .main-body {
+  fill: var(--animation-fill-color, #f00);
+  transition-delay: 0.05s;
+}
+
+.like-icon.is-liked .contour {
+  fill: var(--animation-fill-color, #f00);
+  transition: fill 0.3s linear 0.06s;
+}
+
+.like-icon.is-liked .heart {
+  animation: heart-scale 0.3s ease-in 0.1s 1;
+}
+
+.like-icon.is-liked .sparks {
+  animation: sparks-flash 0.3s ease-in 0.3s 1;
+}
+
+@keyframes heart-scale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes sparks-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
